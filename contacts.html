@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt Daftari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contacts.css">
+</head>
+<body>
+    <div class="topbar">
+        <a href="index.html" class="back-btn">← Orqaga</a>
+        <div class="page-title">📒 Kontaktlar</div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label">Light</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="action-bar">
+            <input type="text" class="search-input" id="search-input" placeholder="🔍  Qidirish..." oninput="render()">
+            <button class="new-btn" onclick="openModal()">+ Yangi kontakt</button>
+        </div>
+        <div class="stats-row" id="stats-row"></div>
+        <div class="contacts-grid" id="contacts-grid"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal">
+            <div class="modal-title"><span id="modal-emoji">📒</span> <span id="modal-title-text">Yangi Kontakt</span></div>
+
+            <div class="modal-field">
+                <div class="field-label">Ism *</div>
+                <input type="text" class="field-input" id="f-name" placeholder="To'liq ism">
+            </div>
+            <div class="modal-field">
+                <div class="field-label">Telefon *</div>
+                <input type="tel" class="field-input" id="f-phone" placeholder="+998 XX XXX XX XX">
+            </div>
+            <div class="modal-field">
+                <div class="field-label">Email</div>
+                <input type="email" class="field-input" id="f-email" placeholder="example@mail.com">
+            </div>
+            <div class="modal-field">
+                <div class="field-label">Guruh</div>
+                <input type="text" class="field-input" id="f-group" placeholder="Oila, Ish, Do'stlar...">
+            </div>
+
+            <div class="modal-btns">
+                <button class="cancel-btn" onclick="closeModal()">Bekor</button>
+                <button class="save-btn" onclick="saveContact()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="contacts.js"></script>
+</body>
+</html>

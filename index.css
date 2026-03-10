@@ -1,0 +1,212 @@
+:root[data-theme="dark"] {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: #2a2a3a;
+            --text: #e8e8f0;
+            --text-muted: #6b6b8a;
+            --accent: #7c6af7;
+            --accent2: #f76a8c;
+            --accent3: #6af7c8;
+            --glow: rgba(124,106,247,0.3);
+        }
+        :root[data-theme="light"] {
+            --bg: #f0f0f8;
+            --surface: #ffffff;
+            --surface2: #e8e8f4;
+            --border: #d0d0e0;
+            --text: #1a1a2e;
+            --text-muted: #8888aa;
+            --accent: #5b4de0;
+            --accent2: #e0405a;
+            --accent3: #1db88a;
+            --glow: rgba(91,77,224,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s, color 0.4s;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 60% 50% at 20% 30%, var(--glow), transparent),
+                radial-gradient(ellipse 40% 60% at 80% 70%, rgba(247,106,140,0.1), transparent);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .logo {
+            font-size: 13px;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.6s forwards 0.1s;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeUp 0.6s forwards 0.2s;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeUp 0.6s forwards 0.3s;
+        }
+
+        .nav-grid {
+            display: flex;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 860px;
+            width: 100%;
+            opacity: 0;
+            animation: fadeUp 0.6s forwards 0.4s;
+            justify-content: center;
+            margin:auto;
+            
+        }
+
+        .nav-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 20px;
+        }
+
+        .nav-card:nth-child(1)::before { background: linear-gradient(135deg, rgba(124,106,247,0.15), transparent); }
+        .nav-card:nth-child(2)::before { background: linear-gradient(135deg, rgba(247,106,140,0.15), transparent); }
+        .nav-card:nth-child(3)::before { background: linear-gradient(135deg, rgba(106,247,200,0.15), transparent); }
+
+        .nav-card:hover { transform: translateY(-6px) scale(1.02); border-color: transparent; }
+        .nav-card:hover::before { opacity: 1; }
+
+        .nav-card:nth-child(1):hover { box-shadow: 0 20px 40px rgba(124,106,247,0.25); border-color: var(--accent); }
+        .nav-card:nth-child(2):hover { box-shadow: 0 20px 40px rgba(247,106,140,0.25); border-color: var(--accent2); }
+        .nav-card:nth-child(3):hover { box-shadow: 0 20px 40px rgba(106,247,200,0.25); border-color: var(--accent3); }
+
+        .card-icon {
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+            text-align: center;
+        }
+
+        .card-arrow {
+            margin-top: 8px;
+            font-size: 18px;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: all 0.3s;
+        }
+        .nav-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid dots background */
+        .dots {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: 0;
+        }

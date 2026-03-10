@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulyator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="topbar">
+        <a href="index.html" class="back-btn">← Orqaga</a>
+        <div class="page-title">🧮 Kalkulyator</div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label">Light</span>
+        </button>
+    </div>
+
+    <div class="calc-wrapper">
+        <div class="calc">
+            <div class="display">
+                <div class="display-expr" id="expr"></div>
+                <div class="display-main" id="display">0</div>
+            </div>
+            <div class="btn-grid">
+                <button class="btn btn-clear" onclick="press('C')">C</button>
+                <button class="btn btn-del" onclick="press('⌫')">⌫</button>
+                <button class="btn btn-op" onclick="press('%')">%</button>
+                <button class="btn btn-op" onclick="press('/')">÷</button>
+
+                <button class="btn" onclick="press('7')">7</button>
+                <button class="btn" onclick="press('8')">8</button>
+                <button class="btn" onclick="press('9')">9</button>
+                <button class="btn btn-op" onclick="press('*')">×</button>
+
+                <button class="btn" onclick="press('4')">4</button>
+                <button class="btn" onclick="press('5')">5</button>
+                <button class="btn" onclick="press('6')">6</button>
+                <button class="btn btn-op" onclick="press('-')">−</button>
+
+                <button class="btn" onclick="press('1')">1</button>
+                <button class="btn" onclick="press('2')">2</button>
+                <button class="btn" onclick="press('3')">3</button>
+                <button class="btn btn-op" onclick="press('+')">+</button>
+
+                <button class="btn btn-span2 btn-zero" onclick="press('0')">0</button>
+                <button class="btn" onclick="press('.')">.</button>
+                <button class="btn btn-eq" onclick="press('=')">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

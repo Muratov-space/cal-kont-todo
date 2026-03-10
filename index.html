@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyApp – Bosh Sahifa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="dots"></div>
+
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">Light</span>
+    </button>
+
+    <div class="hero">
+        <div class="logo">✦ MyApp v2.0</div>
+        <h1>Sizning <span>Raqamli</span><br>Yordamchingiz</h1>
+        <p class="subtitle">Kalkulyator · Todo List · Kontaktlar</p>
+
+        <div class="nav-grid">
+            <a class="nav-card" href="calculator.html">
+                <div class="card-icon">🧮</div>
+                <div class="card-title">Kalkulyator</div>
+                <div class="card-desc">Hisob-kitob<br>qiling</div>
+                <div class="card-arrow">→</div>
+            </a>
+            <a class="nav-card" href="todo.html">
+                <div class="card-icon">✅</div>
+                <div class="card-title">Todo List</div>
+                <div class="card-desc">Vazifalarni<br>boshqaring</div>
+                <div class="card-arrow">→</div>
+            </a>
+            <a class="nav-card" href="contacts.html">
+                <div class="card-icon">📒</div>
+                <div class="card-title">Kontaktlar</div>
+                <div class="card-desc">Raqamlarni<br>saqlang</div>
+                <div class="card-arrow">→</div>
+            </a>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
